@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spanish Vowels - Speech Practice</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --color-primary: #ef7c8e;
+            --color-primary-light: #ffe8e3;
+            --color-secondary: #e89a8a;
+            --color-accent: #db6565;
+            --color-teal-dark: #6b8d94;
+            --color-teal: #7ba1a5;
+            --color-bg-light: #f8ebec;
+            --color-text-dark: #333333;
+            --color-success: #28a745;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-bg-light);
+            margin: 0;
+            padding: clamp(10px, 2vh, 20px) 0 clamp(15px, 3vh, 40px);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: 10px;
+            padding: clamp(15px, 4vw, 30px);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+
+        .header {
+            background-color: var(--color-primary);
+            color: white;
+            text-align: center;
+            margin: clamp(-15px, -4vw, -30px) clamp(-15px, -4vw, -30px) clamp(15px, 3vw, 30px);
+            padding: clamp(12px, 2.5vw, 20px) clamp(15px, 4vw, 30px);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .header h1 {
+            margin-top: 10px;
+            margin-bottom: 5px;
+            font-size: clamp(1.1rem, 4vw, 1.6rem);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .header .lead {
+            font-size: clamp(0.75rem, 2.5vw, 0.95rem);
+            line-height: 1.3;
+        }
+
+        /* Access Code Screen */
+        .access-code-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .access-code-section h2 {
+            color: var(--color-teal-dark);
+            margin-bottom: 20px;
+        }
+
+        .access-code-input {
+            font-size: 1.5rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .access-code-error {
+            color: var(--color-accent);
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Progress Table */
+        .progress-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: var(--color-bg-light);
+            border-radius: 8px;
+        }
+
+        .progress-section h3 {
+            color: var(--color-teal-dark);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .progress-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .progress-table th,
+        .progress-table td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .progress-table th {
+            background-color: var(--color-primary-light);
+            color: var(--color-text-dark);
+            font-weight: 600;
+        }
+
+        .progress-table .score {
+            font-weight: bold;
+        }
+
+        .progress-table .score.completed {
+            color: var(--color-success);
+        }
+
+        .progress-table .score.pending {
+            color: #999;
+        }
+
+        .progress-table .current-exercise {
+            background-color: var(--color-primary-light);
+        }
+
+        .improvement-badge {
+            font-size: 0.8rem;
+            color: var(--color-success);
+        }
+
+        /* Exercise Info */
+        .exercise-info {
+            background-color: var(--color-primary-light);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .exercise-info h4 {
+            color: var(--color-accent);
+            margin-bottom: 10px;
+        }
+
+        .exercise-info p {
+            margin-bottom: 8px;
+            color: var(--color-text-dark);
+        }
+
+        .attempt-status {
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: var(--color-teal);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .attempt-status.warning {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        .attempt-status.exhausted {
+            background-color: var(--color-accent);
+        }
+
+        /* Recording Section */
+        .btn-record {
+            background-color: var(--color-accent);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .btn-record.recording {
+            animation: pulse 1.5s infinite;
+        }
+
+        .btn-record:hover {
+            background-color: var(--color-secondary);
+        }
+
+        .btn-record:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-submit {
+            background-color: var(--color-teal-dark);
+            color: white;
+            border: none;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--color-teal);
+        }
+
+        .btn-primary-custom {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: var(--color-secondary);
+            border-color: var(--color-secondary);
+        }
+
+        /* Result container */
+        .result-container {
+            margin-top: clamp(15px, 3vw, 30px);
+            padding: clamp(12px, 3vw, 20px);
+            border-radius: 5px;
+            background-color: var(--color-bg-light);
+            display: none;
+        }
+
+        .recording-section {
+            display: block;
+        }
+
+        .score-meter {
+            min-height: 28px;
+            height: auto;
+            background-color: #e9ecef;
+            border-radius: 15px;
+            margin-bottom: clamp(10px, 2.5vw, 20px);
+            overflow: hidden;
+        }
+
+        .score-fill {
+            min-height: 28px;
+            background: linear-gradient(90deg, #db6565 0%, #ef7c8e 50%, #7ba1a5 100%);
+            border-radius: 15px;
+            transition: width 1s;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            font-size: clamp(12px, 3vw, 16px);
+            padding: 4px 8px;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .card-header {
+            background-color: var(--color-primary-light);
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: clamp(15px, 3vw, 30px);
+            color: var(--color-teal-dark);
+            font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+            width: 100%;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        .footer-link {
+            color: #6c757d;
+            font-size: inherit;
+        }
+
+        /* Hidden sections */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .container {
+                margin: 0 5px;
+                padding: 12px;
+            }
+
+            .header {
+                margin: -12px -12px 15px;
+                padding: 12px 15px;
+            }
+
+            .progress-table th,
+            .progress-table td {
+                padding: 6px 4px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Feedback text styling */
+        #feedbackText,
+        #strengthsList,
+        #improvementsList,
+        #transcribedText {
+            color: #333333;
+        }
+
+        #strengthsList li,
+        #improvementsList li {
+            color: #333333;
+        }
+
+        #improvementsList li strong {
+            color: #2d5016;
+            font-weight: 600;
+        }
+
+        /* Vowel focus callout */
+        .vowel-focus-callout {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .vowel-focus-callout strong {
+            color: var(--color-accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1 id="headerTitle">Spanish Vowels Practice</h1>
+            <p class="lead mb-0" id="headerSubtitle"><em>Master the 5 pure vowels of Mexican Spanish</em></p>
+        </div>
+
+        <!-- ACCESS CODE SECTION (shown first if no code stored) -->
+        <div id="accessCodeSection" class="access-code-section">
+            <h2>Welcome!</h2>
+            <p>Enter your course access code to begin.</p>
+            <p class="text-muted small">You'll find this code in your course materials.</p>
+
+            <div class="mb-4">
+                <input type="text"
+                       id="accessCodeInput"
+                       class="form-control access-code-input"
+                       placeholder="VOWEL-XXXX"
+                       maxlength="20"
+                       autocomplete="off">
+                <p id="accessCodeError" class="access-code-error"></p>
+            </div>
+
+            <button id="validateCodeBtn" class="btn btn-primary-custom btn-lg">
+                Start Learning
+            </button>
+        </div>
+
+        <!-- MAIN APP SECTION (shown after valid code) -->
+        <div id="mainAppSection" class="hidden">
+
+            <!-- Progress Table -->
+            <div id="progressSection" class="progress-section">
+                <h3><i class="bi bi-bar-chart-fill"></i> Your Progress</h3>
+                <table class="progress-table">
+                    <thead>
+                        <tr>
+                            <th>Exercise</th>
+                            <th>Attempt 1</th>
+                            <th>Attempt 2</th>
+                        </tr>
+                    </thead>
+                    <tbody id="progressTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recording Section -->
+            <div id="recordingSection" class="recording-section">
+
+                <!-- Exercise Info -->
+                <div id="exerciseInfo" class="exercise-info">
+                    <h4 id="exerciseName">Exercise</h4>
+                    <p id="exercisePrompt">Instructions will appear here.</p>
+                    <p><strong>Duration:</strong> <span id="exerciseDuration">20-40 seconds</span></p>
+                    <div id="attemptStatus" class="attempt-status">
+                        Attempt 1 of 2
+                    </div>
+                </div>
+
+                <!-- Vowel Focus Reminder -->
+                <div class="vowel-focus-callout">
+                    <strong>Focus:</strong> Keep your vowels <strong>pure and crisp</strong>.
+                    Spanish vowels don't reduce to "uh" like English. Each vowel should sound clear and consistent.
+                </div>
+
+                <!-- Recording Controls -->
+                <div class="card mb-4">
+                    <div class="card-body text-center">
+                        <button id="recordButton" class="btn btn-record" aria-label="Start recording">
+                            <i class="bi bi-mic"></i> Start Recording
+                        </button>
+                        <p id="recordingStatus" class="mt-2"></p>
+                        <div id="recordingTimer" class="mt-2" style="display: none; font-size: 1.5rem; font-weight: bold;">00:00</div>
+
+                        <div id="audioPreview" class="mt-3" style="display: none;">
+                            <h6>Preview:</h6>
+                            <audio id="recordedAudio" controls class="w-100"></audio>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button id="submitButton" class="btn btn-submit" disabled>
+                        Analyze My Pronunciation
+                    </button>
+                </div>
+
+                <div id="loadingIndicator" class="text-center my-4" style="display: none;">
+                    <div class="spinner-border text-primary">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p>Analyzing your pronunciation... Please wait.</p>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultContainer" class="result-container">
+                <h3 class="text-center mb-4">Your Results</h3>
+
+                <div id="scoreContainer">
+                    <div class="score-meter">
+                        <div class="score-fill" id="scoreFill" style="width: 0%;">Score: 0%</div>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5 class="mb-0">What We Heard</h5>
+                    </div>
+                    <div class="card-body">
+                        <p id="transcribedText" class="mb-0"></p>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5 class="mb-0">Feedback</h5>
+                    </div>
+                    <div class="card-body">
+                        <p id="feedbackText" class="mb-2"></p>
+
+                        <h6 class="mt-4">Strengths:</h6>
+                        <ul id="strengthsList"></ul>
+
+                        <h6 class="mt-3">Where to Focus Next:</h6>
+                        <ul id="improvementsList"></ul>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5 class="mb-0">Pronunciation Example</h5>
+                    </div>
+                    <div class="card-body">
+                        <audio id="ttsAudio" controls class="w-100">
+                            <source src="" type="audio/mp3">
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button id="tryAgainButton" class="btn btn-primary-custom" style="display: none;">
+                        Try Again (Attempt 2)
+                    </button>
+                    <button id="backToProgressButton" class="btn btn-submit">
+                        Back to Progress
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-4">
+        <p>© 2025 Spanish Learning Edge LLC</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // =================================================================
+            // STATE MANAGEMENT
+            // =================================================================
+            let accessCode = localStorage.getItem('vowels_access_code') || '';
+            let currentExercise = new URLSearchParams(window.location.search).get('exercise') || 'L1';
+            let moduleConfig = null;
+            let studentProgress = null;
+            let mediaRecorder;
+            let audioChunks = [];
+            let recording = false;
+            let recordingTime = 0;
+            let timerInterval;
+            let audioURL = null;
+            let selectedAudioFile = null;
+
+            // =================================================================
+            // DOM ELEMENTS
+            // =================================================================
+            const accessCodeSection = document.getElementById('accessCodeSection');
+            const mainAppSection = document.getElementById('mainAppSection');
+            const accessCodeInput = document.getElementById('accessCodeInput');
+            const accessCodeError = document.getElementById('accessCodeError');
+            const validateCodeBtn = document.getElementById('validateCodeBtn');
+
+            const progressSection = document.getElementById('progressSection');
+            const progressTableBody = document.getElementById('progressTableBody');
+
+            const recordingSection = document.getElementById('recordingSection');
+            const resultContainer = document.getElementById('resultContainer');
+
+            const exerciseName = document.getElementById('exerciseName');
+            const exercisePrompt = document.getElementById('exercisePrompt');
+            const exerciseDuration = document.getElementById('exerciseDuration');
+            const attemptStatus = document.getElementById('attemptStatus');
+
+            const recordButton = document.getElementById('recordButton');
+            const submitButton = document.getElementById('submitButton');
+            const recordingStatus = document.getElementById('recordingStatus');
+            const recordingTimer = document.getElementById('recordingTimer');
+            const audioPreview = document.getElementById('audioPreview');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+
+            const scoreFill = document.getElementById('scoreFill');
+            const transcribedText = document.getElementById('transcribedText');
+            const feedbackText = document.getElementById('feedbackText');
+            const strengthsList = document.getElementById('strengthsList');
+            const improvementsList = document.getElementById('improvementsList');
+            const ttsAudio = document.getElementById('ttsAudio');
+
+            const tryAgainButton = document.getElementById('tryAgainButton');
+            const backToProgressButton = document.getElementById('backToProgressButton');
+
+            // =================================================================
+            // INITIALIZATION
+            // =================================================================
+            async function init() {
+                if (accessCode) {
+                    // Validate stored code
+                    const isValid = await validateCode(accessCode);
+                    if (isValid) {
+                        showMainApp();
+                    } else {
+                        localStorage.removeItem('vowels_access_code');
+                        accessCode = '';
+                        showAccessCodeScreen();
+                    }
+                } else {
+                    showAccessCodeScreen();
+                }
+            }
+
+            function showAccessCodeScreen() {
+                accessCodeSection.classList.remove('hidden');
+                mainAppSection.classList.add('hidden');
+            }
+
+            async function showMainApp() {
+                accessCodeSection.classList.add('hidden');
+                mainAppSection.classList.remove('hidden');
+
+                // Load module config and progress
+                await loadModuleConfig();
+                await loadProgress();
+
+                // Setup current exercise
+                setupExercise();
+            }
+
+            // =================================================================
+            // ACCESS CODE VALIDATION
+            // =================================================================
+            async function validateCode(code) {
+                try {
+                    const response = await fetch('/api/validate-code', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ code: code })
+                    });
+                    const data = await response.json();
+                    return data.valid;
+                } catch (error) {
+                    console.error('Code validation error:', error);
+                    // Allow offline access if previously validated
+                    return accessCode === code;
+                }
+            }
+
+            validateCodeBtn.addEventListener('click', async function() {
+                const code = accessCodeInput.value.trim().toUpperCase();
+                if (!code) {
+                    showCodeError('Please enter your access code.');
+                    return;
+                }
+
+                validateCodeBtn.disabled = true;
+                validateCodeBtn.textContent = 'Validating...';
+
+                const isValid = await validateCode(code);
+
+                if (isValid) {
+                    accessCode = code;
+                    localStorage.setItem('vowels_access_code', code);
+                    showMainApp();
+                } else {
+                    showCodeError('Invalid access code. Please check and try again.');
+                }
+
+                validateCodeBtn.disabled = false;
+                validateCodeBtn.textContent = 'Start Learning';
+            });
+
+            accessCodeInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    validateCodeBtn.click();
+                }
+            });
+
+            function showCodeError(message) {
+                accessCodeError.textContent = message;
+                accessCodeError.style.display = 'block';
+            }
+
+            // =================================================================
+            // MODULE CONFIG & PROGRESS
+            // =================================================================
+            async function loadModuleConfig() {
+                try {
+                    const response = await fetch('/api/module-config');
+                    moduleConfig = await response.json();
+                } catch (error) {
+                    console.error('Failed to load module config:', error);
+                    moduleConfig = { module: {}, exercises: {}, settings: {} };
+                }
+            }
+
+            async function loadProgress() {
+                try {
+                    const response = await fetch('/api/progress', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ code: accessCode })
+                    });
+                    studentProgress = await response.json();
+                    renderProgressTable();
+                } catch (error) {
+                    console.error('Failed to load progress:', error);
+                    studentProgress = { submissions: [] };
+                }
+            }
+
+            function renderProgressTable() {
+                const exercises = moduleConfig?.exercises || {};
+                const submissions = studentProgress?.submissions || [];
+
+                let html = '';
+                for (const [id, exercise] of Object.entries(exercises)) {
+                    const exerciseSubmissions = submissions.filter(s => s.exercise === id);
+                    const attempt1 = exerciseSubmissions.find(s => s.attempt === 1);
+                    const attempt2 = exerciseSubmissions.find(s => s.attempt === 2);
+
+                    const isCurrentExercise = id === currentExercise;
+                    const rowClass = isCurrentExercise ? 'current-exercise' : '';
+
+                    let improvement = '';
+                    if (attempt1 && attempt2) {
+                        const diff = attempt2.score - attempt1.score;
+                        if (diff > 0) {
+                            improvement = `<span class="improvement-badge">+${diff.toFixed(0)}</span>`;
+                        }
+                    }
+
+                    html += `
+                        <tr class="${rowClass}">
+                            <td style="text-align: left;">
+                                <strong>${exercise.name}</strong><br>
+                                <small class="text-muted">${exercise.lesson}</small>
+                            </td>
+                            <td class="score ${attempt1 ? 'completed' : 'pending'}">
+                                ${attempt1 ? Math.round(attempt1.score) + '%' : '—'}
+                            </td>
+                            <td class="score ${attempt2 ? 'completed' : 'pending'}">
+                                ${attempt2 ? Math.round(attempt2.score) + '%' : '—'}
+                                ${improvement}
+                            </td>
+                        </tr>
+                    `;
+                }
+
+                progressTableBody.innerHTML = html;
+            }
+
+            // =================================================================
+            // EXERCISE SETUP
+            // =================================================================
+            function setupExercise() {
+                const exercise = moduleConfig?.exercises?.[currentExercise];
+                if (!exercise) {
+                    exerciseName.textContent = 'Exercise not found';
+                    exercisePrompt.textContent = 'Please check the URL and try again.';
+                    recordButton.disabled = true;
+                    return;
+                }
+
+                exerciseName.textContent = exercise.name;
+                exercisePrompt.textContent = exercise.prompt;
+                exerciseDuration.textContent = exercise.duration;
+
+                // Check attempts
+                const submissions = studentProgress?.submissions || [];
+                const exerciseSubmissions = submissions.filter(s => s.exercise === currentExercise);
+                const attemptCount = exerciseSubmissions.length;
+                const maxAttempts = exercise.max_attempts || 2;
+                const remainingAttempts = maxAttempts - attemptCount;
+
+                if (remainingAttempts <= 0) {
+                    attemptStatus.textContent = `All ${maxAttempts} attempts used`;
+                    attemptStatus.className = 'attempt-status exhausted';
+                    recordButton.disabled = true;
+                    recordButton.textContent = 'No attempts remaining';
+                } else if (remainingAttempts === 1) {
+                    attemptStatus.textContent = `Attempt ${attemptCount + 1} of ${maxAttempts} (last chance!)`;
+                    attemptStatus.className = 'attempt-status warning';
+                    recordButton.disabled = false;
+                } else {
+                    attemptStatus.textContent = `Attempt ${attemptCount + 1} of ${maxAttempts}`;
+                    attemptStatus.className = 'attempt-status';
+                    recordButton.disabled = false;
+                }
+            }
+
+            // =================================================================
+            // RECORDING FUNCTIONALITY
+            // =================================================================
+            recordButton.addEventListener('click', () => {
+                if (!recording) {
+                    startRecording();
+                } else {
+                    stopRecording();
+                }
+            });
+
+            async function startRecording() {
+                try {
+                    recordingStatus.textContent = '';
+                    audioPreview.style.display = 'none';
+                    submitButton.disabled = true;
+                    selectedAudioFile = null;
+
+                    const audioConstraints = {
+                        audio: {
+                            channelCount: 1,
+                            sampleRate: 48000,
+                            echoCancellation: true,
+                            noiseSuppression: true,
+                            autoGainControl: true
+                        }
+                    };
+
+                    const stream = await navigator.mediaDevices.getUserMedia(audioConstraints);
+
+                    let mimeType = 'audio/webm';
+                    let fileExtension = 'webm';
+
+                    if (MediaRecorder.isTypeSupported('audio/webm')) {
+                        mimeType = 'audio/webm';
+                        fileExtension = 'webm';
+                    } else if (MediaRecorder.isTypeSupported('audio/mp4')) {
+                        mimeType = 'audio/mp4';
+                        fileExtension = 'mp4';
+                    } else if (MediaRecorder.isTypeSupported('audio/wav')) {
+                        mimeType = 'audio/wav';
+                        fileExtension = 'wav';
+                    }
+
+                    const recorderOptions = {
+                        mimeType: mimeType,
+                        audioBitsPerSecond: 32000
+                    };
+
+                    mediaRecorder = new MediaRecorder(stream, recorderOptions);
+                    audioChunks = [];
+
+                    mediaRecorder.addEventListener('dataavailable', e => {
+                        if (e.data.size > 0) {
+                            audioChunks.push(e.data);
+                        }
+                    });
+
+                    mediaRecorder.addEventListener('stop', () => {
+                        const audioBlob = new Blob(audioChunks, { type: mimeType });
+                        selectedAudioFile = new File([audioBlob], `recording.${fileExtension}`, { type: mimeType });
+
+                        if (audioURL) {
+                            URL.revokeObjectURL(audioURL);
+                        }
+                        audioURL = URL.createObjectURL(audioBlob);
+
+                        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+                        if (isIOS) {
+                            audioPreview.innerHTML = `
+                                <div class="alert alert-success">
+                                    <i class="bi bi-check-circle"></i> Recording saved!
+                                    <br>File size: ${(audioBlob.size / 1024).toFixed(2)} KB
+                                </div>
+                            `;
+                        } else {
+                            audioPreview.innerHTML = `
+                                <h6>Preview:</h6>
+                                <audio id="recordedAudio" controls class="w-100"></audio>
+                            `;
+                            const audioElement = audioPreview.querySelector('#recordedAudio');
+                            audioElement.src = audioURL;
+                        }
+                        audioPreview.style.display = 'block';
+                        submitButton.disabled = false;
+                    });
+
+                    mediaRecorder.start(1000);
+                    recording = true;
+
+                    recordButton.innerHTML = '<i class="bi bi-stop-fill"></i> Stop Recording';
+                    recordButton.classList.add('recording');
+
+                    recordingStatus.textContent = 'Recording...';
+                    recordingTime = 0;
+                    recordingTimer.style.display = 'block';
+                    timerInterval = setInterval(updateTimer, 1000);
+
+                    // 90 second limit
+                    setTimeout(() => {
+                        if (recording) {
+                            stopRecording();
+                            recordingStatus.textContent = '90-second limit reached.';
+                        }
+                    }, 90 * 1000);
+                } catch (err) {
+                    console.error('Microphone error:', err);
+                    recordingStatus.textContent = 'Error accessing microphone. Check permissions.';
+                }
+            }
+
+            function stopRecording() {
+                if (mediaRecorder && recording) {
+                    mediaRecorder.stop();
+                    mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                    recording = false;
+
+                    recordButton.innerHTML = '<i class="bi bi-mic"></i> Start Recording';
+                    recordButton.classList.remove('recording');
+
+                    recordingStatus.textContent = 'Recording stopped.';
+                    clearInterval(timerInterval);
+                    recordingTimer.style.display = 'none';
+                }
+            }
+
+            function updateTimer() {
+                recordingTime++;
+                const minutes = Math.floor(recordingTime / 60).toString().padStart(2, '0');
+                const seconds = (recordingTime % 60).toString().padStart(2, '0');
+                recordingTimer.textContent = `${minutes}:${seconds}`;
+            }
+
+            // =================================================================
+            // SUBMIT & RESULTS
+            // =================================================================
+            submitButton.addEventListener('click', async () => {
+                if (!selectedAudioFile) {
+                    alert('Please record audio first.');
+                    return;
+                }
+
+                // Validate minimum length
+                const minSizeBytes = 40 * 1024;
+                if (selectedAudioFile.size < minSizeBytes) {
+                    alert('Please record at least 15 seconds of audio.');
+                    return;
+                }
+
+                loadingIndicator.style.display = 'block';
+                submitButton.disabled = true;
+
+                const formData = new FormData();
+                formData.append('file', selectedAudioFile);
+                formData.append('access_code', accessCode);
+                formData.append('exercise', currentExercise);
+                formData.append('level', 'beginner'); // Vowels course targets beginners
+                formData.append('source', 'vowels-module1');
+
+                try {
+                    const response = await fetch('/process-audio', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await response.json();
+                    loadingIndicator.style.display = 'none';
+
+                    if (data.error) {
+                        alert('Error: ' + data.error);
+                        submitButton.disabled = false;
+                        return;
+                    }
+
+                    // Show results
+                    showResults(data);
+
+                } catch (error) {
+                    loadingIndicator.style.display = 'none';
+                    submitButton.disabled = false;
+                    alert('An error occurred. Please try again.');
+                    console.error('Submission error:', error);
+                }
+            });
+
+            function showResults(data) {
+                scoreFill.style.width = data.score + '%';
+                scoreFill.textContent = 'Score: ' + Math.round(data.score) + '%';
+
+                transcribedText.textContent = data.transcribed_text;
+                feedbackText.textContent = data.feedback;
+
+                if (data.tts_audio_url) {
+                    ttsAudio.src = data.tts_audio_url;
+                }
+
+                strengthsList.innerHTML = '';
+                data.strengths.forEach(s => {
+                    const li = document.createElement('li');
+                    li.textContent = s;
+                    strengthsList.appendChild(li);
+                });
+
+                improvementsList.innerHTML = '';
+                data.areas_for_improvement.forEach(area => {
+                    const li = document.createElement('li');
+                    li.innerHTML = area.replace(/<strong>/g, '<strong>').replace(/<\/strong>/g, '</strong>');
+                    improvementsList.appendChild(li);
+                });
+
+                // Check if another attempt is available
+                const exercise = moduleConfig?.exercises?.[currentExercise];
+                const maxAttempts = exercise?.max_attempts || 2;
+                const currentAttempt = data.attempt || 1;
+
+                if (currentAttempt < maxAttempts) {
+                    tryAgainButton.style.display = 'block';
+                    tryAgainButton.textContent = `Try Again (Attempt ${currentAttempt + 1})`;
+                } else {
+                    tryAgainButton.style.display = 'none';
+                }
+
+                // Switch views
+                recordingSection.style.display = 'none';
+                progressSection.style.display = 'none';
+                resultContainer.style.display = 'block';
+
+                // Reload progress in background
+                loadProgress();
+            }
+
+            tryAgainButton.addEventListener('click', () => {
+                resultContainer.style.display = 'none';
+                progressSection.style.display = 'block';
+                recordingSection.style.display = 'block';
+
+                // Reset recording state
+                audioPreview.style.display = 'none';
+                recordingStatus.textContent = '';
+                submitButton.disabled = true;
+                selectedAudioFile = null;
+
+                // Refresh exercise setup
+                setupExercise();
+            });
+
+            backToProgressButton.addEventListener('click', () => {
+                resultContainer.style.display = 'none';
+                progressSection.style.display = 'block';
+                recordingSection.style.display = 'block';
+
+                // Reset for potential new recording
+                audioPreview.style.display = 'none';
+                recordingStatus.textContent = '';
+                submitButton.disabled = true;
+                selectedAudioFile = null;
+
+                // Refresh exercise setup
+                setupExercise();
+            });
+
+            // =================================================================
+            // INITIALIZE APP
+            // =================================================================
+            init();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "PROFILE_A_LOW": {
+    "name": "Profile A - Initial Clarity (Low)",
+    "score_range": [0, 20],
+    "feedback_template": "Your pronunciation is still developing. Keep going — consistency builds clarity."
+  },
+  "PROFILE_A_MID": {
+    "name": "Profile A - Initial Clarity (Mid)",
+    "score_range": [21, 42],
+    "feedback_template": "Your pronunciation is still developing. Keep going — consistency builds clarity."
+  },
+  "PROFILE_A_HIGH": {
+    "name": "Profile A - Initial Clarity (High)",
+    "score_range": [43, 64],
+    "feedback_template": "Your pronunciation is still developing. Keep going — consistency builds clarity."
+  },
+  "PROFILE_B_LOW": {
+    "name": "Profile B - Functional Clarity (Low)",
+    "score_range": [65, 71],
+    "feedback_template": "Your pronunciation supports functional communication, with some areas that would benefit from greater consistency."
+  },
+  "PROFILE_B_MID": {
+    "name": "Profile B - Functional Clarity (Mid)",
+    "score_range": [72, 77],
+    "feedback_template": "Your pronunciation supports functional communication, with some areas that would benefit from greater consistency."
+  },
+  "PROFILE_B_HIGH": {
+    "name": "Profile B - Functional Clarity (High)",
+    "score_range": [78, 84],
+    "feedback_template": "Your pronunciation supports functional communication, with some areas that would benefit from greater consistency."
+  },
+  "PROFILE_C_LOW": {
+    "name": "Profile C - Consistent Clarity (Low)",
+    "score_range": [85, 90],
+    "feedback_template": "Your pronunciation is clear and generally consistent. Small refinements will help improve overall naturalness and ease of understanding."
+  },
+  "PROFILE_C_MID": {
+    "name": "Profile C - Consistent Clarity (Mid)",
+    "score_range": [91, 95],
+    "feedback_template": "Your pronunciation is clear and generally consistent. Small refinements will help improve overall naturalness and ease of understanding."
+  },
+  "PROFILE_C_HIGH": {
+    "name": "Profile C - Consistent Clarity (High)",
+    "score_range": [96, 100],
+    "feedback_template": "Your pronunciation is clear and generally consistent. Small refinements will help improve overall naturalness and ease of understanding."
+  }
+}
